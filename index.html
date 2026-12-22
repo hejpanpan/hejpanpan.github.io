@@ -1,0 +1,18 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Pan · 雨夜工作室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09091b;color:#fff3da;font:16px monospace}header,footer{display:flex;align-items:center;justify-content:space-between;padding:0 4vw;height:64px}header b{color:#73ffed;font:bold 23px monospace}small,footer{color:#b6b4d6;font-size:14px}button,a{cursor:pointer;color:inherit;font:inherit;text-decoration:none}button,.back{border:1px solid #66608b;background:#191933;padding:9px 14px;box-shadow:3px 3px #393365}button:hover,a:hover{color:#81ffed}main{overflow:auto;scrollbar-width:thin}section{position:relative;margin:auto;width:min(100%,calc((100dvh - 128px)*1.777));min-width:min(100%,640px);background:url(room.png) center/100% 100%;aspect-ratio:1672/941;overflow:hidden}
+.hot{position:absolute;display:grid;place-items:center}.hot:before{content:'';width:8px;height:8px;background:#fffbc2;box-shadow:0 0 0 2px #331843,0 0 12px 4px #ffb355;transform:rotate(45deg);animation:pulse 2s infinite}.hot span{position:absolute;white-space:nowrap;opacity:0;pointer-events:none;background:#100e28;border:2px solid #8dffef;padding:7px 10px;font-size:14px;box-shadow:3px 3px #060617;z-index:3}.hot:is(:hover,:focus-visible) span{opacity:1}.hot:hover{background:radial-gradient(#fff5be35,transparent 68%)}@keyframes pulse{50%{opacity:.45}}i{position:absolute;top:5%;height:3%;width:1px;background:#bcffff88;animation:rain 1s linear infinite;pointer-events:none}@keyframes rain{to{transform:translate(-6px,38vh);opacity:0}}article{position:fixed;inset:0;background:linear-gradient(#090920ab,#080818ee),url(room.png) center/cover;overflow:auto;padding:10vh 5vw;z-index:5}aside{margin:auto;max-width:640px;background:#11112bef;border:2px solid #7573ae;padding:clamp(22px,5vw,52px);box-shadow:8px 8px #070718;line-height:1.9}h1{line-height:1.35;color:#88ffef}textarea{width:100%;background:#09091b;color:white;padding:14px;font:inherit;line-height:1.8;border:1px solid #67678c}aside a{display:inline-block;margin:5px 12px 5px 0;color:#ffb5dc}aside img{width:100%}nav{margin-top:30px;border-top:1px solid #444569;padding-top:16px;display:flex;justify-content:space-between}
+@media(max-aspect-ratio:1/1){section{width:calc((100dvh - 128px)*1.777)}header small{display:none}footer{font-size:13px}}
+@media(prefers-reduced-motion:reduce){i{display:none}.hot:before{animation:none}}
+</style><link rel=stylesheet href="pastel.css">
+<header><a href="#"><b>PAN</b>　雨夜工作室</a><button id="learn">设计练习</button></header>
+<div class="grid"><div class="stage"><main><section aria-label="互动房间"></section></main><footer><span id=tip></span><span id=count></span></footer></div>
+<div class="rail"><small>PAN / STUDIO</small><h2>工作室索引</h2>
+<a href="#about">关于 Pan</a><a href="#practice">研究与实践</a><a href="projects/">项目档案</a><a href="#notes">雨夜手记</a><a href="#music">窗边雨声</a><a href="#map">全部物件</a>
+<button id="marks" aria-pressed="false">显示互动点</button></div></div>
+<div id="lab" hidden><h2>设计练习</h2><label>色彩饱和度 <output id="satVal"></output><input id="sat" type="range" min="0" max="100" value="24"></label>
+<label>画面横向像素 <output id="resVal"></output><input id="res" type="range" min="160" max="640" step="80" value="320"></label><button id="reset">恢复默认</button>
+<p>先把饱和度拉到 0，眯眼看书桌和窗户能否分开。若轮廓消失，先调明暗，再加颜色。这里用 CSS 的 saturate() 只处理插画，文字始终清晰。</p>
+<p>把横向像素从 640 调到 160。Canvas 先缩小画面，再用 image-rendering: pixelated 放大。观察书脊何时连成一片，选一个还能认出物件的档位。</p>
+<p>缩窄窗口，观察 Grid 如何把右侧索引移到下方。按 Tab 找到物件，回车打开，Esc 返回。试着用 :focus-visible 改焦点框，再只用键盘走一遍。</p></div>
+<article hidden></article><script src="room.js"></script><script src="study.js"></script></html>

@@ -1,0 +1,13 @@
+:root { color-scheme:light; --ink:#303934; --paper:#eeeee6; --line:#b5b9ae; --accent:#815134; }
+* { box-sizing:border-box; }
+body { max-width:900px; margin:auto; padding:0 24px; color:var(--ink); background:var(--paper); font:16px/1.7 system-ui,sans-serif; }
+header { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:24px 0; border-bottom:2px solid var(--ink); }
+header span, .label, footer { font:14px/1.6 monospace; }
+main { padding:38px 0; }
+h1 { font:700 clamp(38px,7vw,68px)/1.2 "Songti SC",Georgia,serif; margin:12px 0; }
+h2 { margin:8px 0; }
+article { margin-top:20px; padding:22px; border:1px solid var(--line); }
+.label { color:#505c55; margin:0; }
+a { color:var(--accent); text-underline-offset:.2em; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+footer { border-top:1px solid var(--line); padding:20px 0; }
